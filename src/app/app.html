@@ -1,0 +1,11 @@
+<app-header></app-header>
+<nav class="menu">
+  <button (click)="currentLab = 'lab9'">Лабораторна 9</button>
+  <button (click)="currentLab = 'lab10'">Лабораторна 10</button>
+</nav>
+
+<div class="content">
+  <app-lab9 *ngIf="currentLab === 'lab9'"></app-lab9>
+  <app-lab10 *ngIf="currentLab === 'lab10'"></app-lab10>
+</div>
+<router-outlet />

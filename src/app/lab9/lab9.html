@@ -1,0 +1,89 @@
+<div class="lab-container">
+  <div class="task-section">
+    <h3>Завдання</h3>
+    <p>Реалізувати ієрархію класів:</p>
+    <ul>
+      <li>
+        <strong>Базовий клас:</strong> Field (поля: назва, r - вага посіяних насіння на одиницю
+        площі)
+      </li>
+      <li><strong>Метод:</strong> Кількість врожаю з одиниці площі: k * r, де k - коефіцієнт</li>
+      <li><strong>Нащадок:</strong> PotatoField (поле S - площа поля)</li>
+      <li><strong>Метод-нащадок:</strong> знайти урожай з усього поля</li>
+    </ul>
+  </div>
+
+  <div class="implementation-section">
+    <h3>Реалізація</h3>
+
+    <div class="input-form">
+      <div class="input-group">
+        <label for="fieldName">Назва поля:</label>
+        <input
+          type="text"
+          id="fieldName"
+          [(ngModel)]="fieldName"
+          placeholder="Введіть назву поля"
+          class="form-input"
+        />
+      </div>
+
+      <div class="input-group">
+        <label for="rValue">Вага насіння на одиницю площі (r):</label>
+        <input
+          type="number"
+          id="rValue"
+          [(ngModel)]="r"
+          placeholder="Введіть r"
+          min="0.1"
+          step="0.1"
+          class="form-input"
+        />
+      </div>
+
+      <div class="input-group">
+        <label for="sValue">Площа поля (S):</label>
+        <input
+          type="number"
+          id="sValue"
+          [(ngModel)]="S"
+          placeholder="Введіть площу поля"
+          min="0.1"
+          step="0.1"
+          class="form-input"
+        />
+      </div>
+
+      <div class="input-group">
+        <label for="kValue">Коефіцієнт k:</label>
+        <input
+          type="number"
+          id="kValue"
+          [(ngModel)]="k"
+          placeholder="Введіть k"
+          min="0.1"
+          step="0.1"
+          value="1"
+          class="form-input"
+        />
+      </div>
+
+      <div class="input-group">
+        <label for="fieldType">Тип поля:</label>
+        <select id="fieldType" [(ngModel)]="fieldType" class="form-input">
+          <option value="potato">Картопляне поле</option>
+        </select>
+      </div>
+
+      <div class="button-group">
+        <button (click)="calculateYield()" class="calculate-btn">Обчислити урожай</button>
+        <button (click)="clearForm()" class="clear-btn">Очистити</button>
+      </div>
+    </div>
+
+    <div class="result-section" *ngIf="result">
+      <h4>Результати:</h4>
+      <pre class="result-output">{{ result }}</pre>
+    </div>
+  </div>
+</div>

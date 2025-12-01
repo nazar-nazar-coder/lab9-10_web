@@ -1,0 +1,55 @@
+<div class="lab-wrapper">
+  <h2>Лабораторна робота №10</h2>
+  <h3>Варіант 17 — Одновимірний та двовимірний масив</h3>
+
+  <!-- ===================================== -->
+  <!-- ОДНОВИМІРНИЙ МАСИВ -->
+  <!-- ===================================== -->
+  <section class="block">
+    <h3>Завдання 1 — Одновимірний масив</h3>
+    <p>
+      Дано лінійний масив цілих чисел. Перевірити, чи є він
+      <b>упорядкованим по спадаючій</b>.
+    </p>
+
+    <label>
+      Введіть числа через пробіл або кому:
+      <input type="text" [(ngModel)]="arrayInput" />
+    </label>
+
+    <button (click)="checkDescending()">Перевірити</button>
+
+    <p class="error" *ngIf="arrayError">{{ arrayError }}</p>
+
+    <div class="result" *ngIf="isDescendingResult !== null">
+      <p *ngIf="isDescendingResult" class="good">Масив є спадаючим.</p>
+      <p *ngIf="isDescendingResult === false" class="bad">Масив НЕ є спадаючим.</p>
+    </div>
+  </section>
+
+  <!-- ===================================== -->
+  <!-- ДВОВИМІРНИЙ МАСИВ -->
+  <!-- ===================================== -->
+  <section class="block">
+    <h3>Завдання 2 — Двовимірний масив</h3>
+
+    <p>
+      Побудувати матрицю <b>B[1..3,1..3]</b>, де<br />
+      <b>B[i, j] = aᵢ − 3·aⱼ</b>.
+    </p>
+
+    <div class="grid">
+      <label>a₁:<input type="number" [(ngModel)]="a1" /></label>
+      <label>a₂:<input type="number" [(ngModel)]="a2" /></label>
+      <label>a₃:<input type="number" [(ngModel)]="a3" /></label>
+    </div>
+
+    <button (click)="generateMatrix()">Побудувати матрицю</button>
+
+    <table *ngIf="matrix" class="matrix">
+      <tr *ngFor="let row of matrix">
+        <td *ngFor="let cell of row">{{ cell }}</td>
+      </tr>
+    </table>
+  </section>
+</div>
